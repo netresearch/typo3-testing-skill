@@ -63,6 +63,11 @@ ENV = {
 # verify-harness.sh switches to annotation output under GitHub Actions, and
 # validate-skill.sh takes the expected composer name from GITHUB_REPOSITORY.
 ENV.pop("GITHUB_ACTIONS", None)
+# verify-harness.sh (agent-harness-skill v1.11.0) also picks its platform from
+# GITLAB_CI and PLATFORM; a value inherited from the caller would switch the
+# GitHub fixtures to GitLab or Forgejo.
+ENV.pop("GITLAB_CI", None)
+ENV.pop("PLATFORM", None)
 ENV.pop("GITHUB_REPOSITORY", None)
 
 COMPOSER_WITH_NAMESPACE = '{"autoload": {"psr-4": {"Vendor\\\\Ext\\\\": "Classes/"}}}\n'
@@ -776,9 +781,17 @@ class VerifyHarnessTest(TempDirTestCase):
         self.complete_level2()
         write(self.project / ".github" / "pull_request_template.md", "## Summary\n")
         write(self.project / ".envrc", "git config core.hooksPath Build/hooks\n")
+        # Level 3 also requires the shipped-checkpoints declaration and the CI
+        # job that runs it (verify-harness.sh from agent-harness-skill v1.9.0).
+        write(self.project / ".harness" / "checkpoints.yml", "skills: []\n")
+        write(
+            self.project / ".github" / "workflows" / "harness-checkpoints.yml",
+            "jobs:\n  cp:\n    steps:\n      - run: bash run-shipped-checkpoints.sh\n",
+        )
         result = self.verify()
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("Git hooks auto-setup via .envrc", result.stdout)
+        self.assertIn("shipped checkpoints are declared and run in CI", result.stdout)
         self.assertIn(
             "Summary: Level 3 COMPLETE | 0 error(s), 0 warning(s)", result.stdout
         )
