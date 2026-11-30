@@ -63,6 +63,11 @@ ENV = {
 # verify-harness.sh switches to annotation output under GitHub Actions, and
 # validate-skill.sh takes the expected composer name from GITHUB_REPOSITORY.
 ENV.pop("GITHUB_ACTIONS", None)
+# verify-harness.sh (agent-harness-skill v1.11.0) also picks its platform from
+# GITLAB_CI and PLATFORM; a value inherited from the caller would switch the
+# GitHub fixtures to GitLab or Forgejo.
+ENV.pop("GITLAB_CI", None)
+ENV.pop("PLATFORM", None)
 ENV.pop("GITHUB_REPOSITORY", None)
 
 COMPOSER_WITH_NAMESPACE = '{"autoload": {"psr-4": {"Vendor\\\\Ext\\\\": "Classes/"}}}\n'
