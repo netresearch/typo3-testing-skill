@@ -51,3 +51,7 @@ Git hooks (pre-commit, pre-push) and utility scripts for repository maintenance.
 - **Asset-based templating**: Config files are copied and adapted, not generated dynamically.
 - **Comprehensive reference library**: Each testing domain has its own reference doc to keep instructions focused and maintainable.
 - **Separate agents for sub-tasks**: Test generation and coverage analysis are distinct concerns with dedicated agents.
+
+## Decision records
+
+- [Selecting PHPUnit failure evidence](decisions/phpunit-failure-evidence.md) (proposed)
