@@ -163,7 +163,7 @@ Pair the meta-package with the reusable GitHub Actions workflow:
 # .github/workflows/ci.yml
 jobs:
   ci:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/ci.yml@<SHA>
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/ci.yml@<SHA>
     with:
       php-versions: '["8.2", "8.3", "8.4"]'
       typo3-versions: '["13", "14"]'
@@ -228,7 +228,7 @@ the reusable workflow rather than trying to run both engines in one:
 
 ```yaml
   ci-functional-mariadb:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/ci.yml@<SHA>  # pin to a commit SHA
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/ci.yml@<SHA>  # pin to a commit SHA
     with:
       php-versions: '["8.4"]'
       typo3-versions: '["^14.3"]'

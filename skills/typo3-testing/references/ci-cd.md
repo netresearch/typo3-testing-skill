@@ -319,7 +319,7 @@ As of [netresearch/typo3-ci-workflows#72](https://github.com/netresearch/typo3-c
 ```yaml
 jobs:
   ci:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/ci.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/ci.yml@main
     with:
       upload-coverage: true
       # coverage-tool defaults to xdebug (recommended)
@@ -380,7 +380,7 @@ php -d pcov.enabled=1 -d xdebug.mode=off vendor/bin/phpunit \
 ```yaml
 jobs:
   ci:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/ci.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/ci.yml@main
     with:
       upload-coverage: true
       coverage-tool: xdebug
@@ -992,7 +992,7 @@ on:
 
 jobs:
   ci:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/ci.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/ci.yml@main
     with:
       php-versions: '["8.2", "8.3", "8.4", "8.5"]'
       typo3-versions: '["^13.4"]'
