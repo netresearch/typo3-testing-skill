@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """Offline evidence controls; no model calls or TYPO3 conformance claim.
 
 Run with python3 tests/test_crash_evidence.py. CI's tests/*.py glob includes it.

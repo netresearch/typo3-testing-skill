@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # TYPO3 Testing Skill
 
@@ -35,7 +35,7 @@ This is an **Agent Skill** following the [open standard](https://agentskills.io)
 
 ### Marketplace (Recommended)
 
-Add the [Netresearch marketplace](https://github.com/netresearch/claude-code-marketplace) once, then browse and install skills:
+Add the [Lufox marketplace](https://github.com/netresearch/claude-code-marketplace) once, then browse and install skills:
 
 ```bash
 # Claude Code
@@ -737,7 +737,7 @@ A passing run prints a dot per test and ends with `OK` and exit code 0. A failur
 
 ## Governance and policies
 
-This repository follows the Netresearch organisation policies:
+This repository follows the Lufox organisation policies:
 
 - [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): ownership, roles, and how decisions are made and disputes resolved.
 - [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
@@ -762,10 +762,5 @@ This project uses split licensing:
 - **Exception**: the runner template `skills/typo3-testing/assets/Build/Scripts/runTests.sh` is derived from TYPO3 Core's `Build/Scripts/runTests.sh` and stays under the core's licence, [GPL-2.0-or-later](LICENSE-GPL-2.0); the file says so in its header.
 
 See the individual license files for full terms.
-## Maintained By
 
-Netresearch DTT GmbH, Leipzig
-
----
-
-**Made with ❤️ for Open Source by [Netresearch](https://www.netresearch.de/)**
+Copyright (c) 2025-2026 [Lufox Digital GmbH](https://www.lufox.de/)

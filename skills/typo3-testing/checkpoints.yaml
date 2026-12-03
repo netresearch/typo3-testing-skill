@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 # Checkpoints for typo3-testing skill
 # Focuses on PHPUnit, test structure, CI, PHPStan, and code coverage
