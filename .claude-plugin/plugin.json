@@ -3,8 +3,8 @@
   "version": "5.24.6",
   "description": "TYPO3 extension testing with automated test generation agents",
   "author": {
-    "name": "Netresearch DTT GmbH",
-    "url": "https://www.netresearch.de"
+    "name": "Lufox Digital GmbH",
+    "url": "https://www.lufox.de/"
   },
   "repository": "https://github.com/netresearch/typo3-testing-skill",
   "license": "(MIT AND CC-BY-SA-4.0 AND GPL-2.0-or-later)",
