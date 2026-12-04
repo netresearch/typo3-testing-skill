@@ -247,7 +247,7 @@ Infection runs the configured PHPUnit suite **once, unmutated**, before applying
 
 **`continue-on-error` hides it.** With `continue-on-error: true` on the Infection step, as in `netresearch/typo3-ci-workflows` `fuzz.yml`, that failure reports a green job after about one minute. Check the job duration and the Infection summary, not the tick.
 
-**`continue-on-error` does not cover the job timeout.** A mutation job that reaches `timeout-minutes` is cancelled and fails the caller's aggregate check. `fuzz.yml` has the input `mutation-timeout-minutes` (default 30, [netresearch/typo3-ci-workflows#311](https://github.com/netresearch/typo3-ci-workflows/pull/311)). Measured: 25,514 mutants took 1 h 10 min on 4 threads (netresearch/t3x-nr-llm, 2026-10-21).
+**`continue-on-error` does not cover the job timeout.** A mutation job that reaches `timeout-minutes` is cancelled and fails the caller's aggregate check. `fuzz.yml` has the input `mutation-timeout-minutes` (default 30, [lufox-digital/typo3-ci-workflows#311](https://github.com/lufox-digital/typo3-ci-workflows/pull/311)). Measured: 25,514 mutants took 1 h 10 min on 4 threads (netresearch/t3x-nr-llm, 2026-10-21).
 
 ## Suite Layout: Split Unit/Fuzz From Functional
 
@@ -758,7 +758,7 @@ Two projects show the split. In both, a pull request either mutates its diff or 
 at all; neither runs the full set of mutants per pull request.
 
 - **netresearch/t3x-nr-llm**
-  ([`.github/workflows/ci.yml` lines 208-231](https://github.com/netresearch/t3x-nr-llm/blob/7ac10ccfec2af15791da1643001dc525486aaaf8/.github/workflows/ci.yml#L208-L231))
+  ([`.github/workflows/ci.yml` lines 208-231](https://github.com/lufox-digital/t3x-nr-llm/blob/7ac10ccfec2af15791da1643001dc525486aaaf8/.github/workflows/ci.yml#L208-L231))
   calls the `fuzz.yml` reusable of `netresearch/typo3-ci-workflows` with `run-mutation-tests`
   true only for `schedule` (weekly) and `workflow_dispatch`, and with
   `mutation-timeout-minutes: 90`. Its pull requests run no mutation job: the reusable's

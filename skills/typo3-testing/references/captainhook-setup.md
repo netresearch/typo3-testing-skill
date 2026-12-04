@@ -6,7 +6,7 @@
 CaptainHook is the standard git hook framework for TYPO3/PHP projects.
 It auto-installs via a Composer plugin on `composer install`.
 
-## Netresearch Default: `Build/captainhook.json`
+## Lufox Default: `Build/captainhook.json`
 
 Keep testing/CI config under `Build/` so the repo root stays focused on
 end-user files (README, LICENSE, composer.json, ext_emconf.php).

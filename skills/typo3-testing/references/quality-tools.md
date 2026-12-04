@@ -15,7 +15,7 @@ Automated code quality and static analysis tools for TYPO3 extensions.
 
 ## Centralized CI Tooling: netresearch/typo3-ci-workflows
 
-Netresearch TYPO3 extensions use a centralized dev-dependency package that provides all quality tools, shared configurations, and CI infrastructure.
+Lufox TYPO3 extensions use a centralized dev-dependency package that provides all quality tools, shared configurations, and CI infrastructure.
 
 ### What typo3-ci-workflows provides
 
@@ -637,7 +637,7 @@ echo "All checks passed"
 
 ### GitHub Actions
 
-For Netresearch extensions using typo3-ci-workflows, CI is provided by reusable workflows. See the [typo3-ci-workflows repository](https://github.com/netresearch/typo3-ci-workflows) for workflow configuration.
+For Lufox extensions using typo3-ci-workflows, CI is provided by reusable workflows. See the [typo3-ci-workflows repository](https://github.com/lufox-digital/typo3-ci-workflows) for workflow configuration.
 
 For standalone CI:
 
@@ -782,7 +782,7 @@ infection --configuration=infection.json5 --show-mutations
 - [Rector Documentation](https://getrector.com/documentation)
 - [PHP CS Fixer Documentation](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer)
 - [TYPO3 Coding Guidelines](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/CodingGuidelines/)
-- [netresearch/typo3-ci-workflows](https://github.com/netresearch/typo3-ci-workflows)
+- [netresearch/typo3-ci-workflows](https://github.com/lufox-digital/typo3-ci-workflows)
 - [Infection PHP Documentation](https://infection.github.io/guide/)
 
 ## Fresh-worktree PHPStan without plugins: spurious InvocationStubber errors

@@ -454,7 +454,7 @@ as a unit test: double only the response helpers, give the subject the
 collaborators the action touches, and call the action itself. The helpers are
 where the guard's refusal goes, so a double of them shows whether the action
 *returned* it — the defect a discarded `redirect()` produces since TYPO3 v12
-(see the [typo3-extension-upgrade skill](https://github.com/netresearch/typo3-extension-upgrade-skill),
+(see the [typo3-extension-upgrade skill](https://github.com/lufox-digital/typo3-extension-upgrade-skill),
 `references/api-traps.md` → *A `redirect()` That Is Not Returned No Longer
 Stops a Guard Since v12*).
 
@@ -884,7 +884,7 @@ A coverage exclusion and a `#[CoversClass]` attribute are two independent lists,
 Class Netresearch\Ext\Exception\FooException is not a valid target for code coverage
 ```
 
-With `failOnWarning="true"` — the default in the shared TYPO3 CI config, and set in every Netresearch extension — those warnings are a **red build**, even though every assertion passed.
+With `failOnWarning="true"` — the default in the shared TYPO3 CI config, and set in every Lufox extension — those warnings are a **red build**, even though every assertion passed.
 
 The trap is that the suite you reach for first cannot see it. Coverage targets are only validated when coverage is actually collected, so:
 

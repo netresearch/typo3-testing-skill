@@ -15,8 +15,8 @@
 # TYPO3 Extension Test Runner
 # Docker/podman-based test orchestration following TYPO3 core conventions.
 #
-# Template from: https://github.com/netresearch/typo3-testing-skill
-# Reference: https://github.com/netresearch/t3x-nr-vault
+# Template from: https://github.com/lufox-digital/typo3-testing-skill
+# Reference: https://github.com/lufox-digital/t3x-nr-vault
 #
 # CUSTOMIZATION REQUIRED:
 #   1. Replace 'my-extension' in NETWORK variable with your extension key
