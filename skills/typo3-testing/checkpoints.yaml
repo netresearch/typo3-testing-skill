@@ -28,7 +28,7 @@ mechanical:
   - id: TT-00
     type: regex
     target: .github/workflows/*.yml
-    pattern: 'uses:\s*netresearch/typo3-ci-workflows'
+    pattern: 'uses:\s*lufox-digital/typo3-ci-workflows'
     severity: info
     desc: "Detects netresearch/typo3-ci-workflows reusable workflow (relaxes TT-01..05, TT-21, TT-24)"
 
@@ -138,7 +138,7 @@ mechanical:
   - id: TT-24
     type: regex
     target: .github/workflows/*.yml
-    pattern: 'uses:.*@[a-f0-9]{40}|uses:\s*netresearch/typo3-ci-workflows'
+    pattern: 'uses:.*@[a-f0-9]{40}|uses:\s*lufox-digital/typo3-ci-workflows'
     severity: error
     desc: "GitHub Actions must be pinned to SHA (or use trusted reusable workflow)"
 
