@@ -242,9 +242,9 @@ mechanical:
     severity: info
     desc: "README should display Codecov badge"
 
-  # === RUNTESTS.SH SCRIPT (mandatory for all Netresearch TYPO3 extensions) ===
+  # === RUNTESTS.SH SCRIPT (mandatory for all Lufox TYPO3 extensions) ===
   # TT-51/52/53/57/59 read the shared runner when the extension only carries
-  # the stub. The Netresearch standard Build/Scripts/runTests.sh is a stub
+  # the stub. The Lufox standard Build/Scripts/runTests.sh is a stub
   # (typo3-ci-workflows assets/Build/Scripts/runTests.stub.sh) that only execs
   # .Build/bin/runTests.sh, so grepping the stub measured nothing. That bin
   # file is not the runner either: it is Composer's ~1 KB bin proxy, which
@@ -616,7 +616,7 @@ mechanical:
     tags: [ci, ddev, e2e]
 
   # === GIT HOOKS ===
-  # Netresearch convention: keep testing/CI config under Build/ so the repo
+  # Lufox convention: keep testing/CI config under Build/ so the repo
   # root stays focused on end-user files (README, LICENSE, composer.json,
   # ext_emconf.php). captainhook/hook-installer reads the config path from
   # composer.json "extra.captainhook.config", so Build/captainhook.json is
@@ -627,8 +627,8 @@ mechanical:
     severity: error
     desc: >-
       captainhook config must exist for local git hook automation (pre-commit,
-      commit-msg, pre-push) — mandatory for Netresearch extensions.
-      Netresearch default: Build/captainhook.json (declared in composer.json
+      commit-msg, pre-push) — mandatory for Lufox extensions.
+      Lufox default: Build/captainhook.json (declared in composer.json
       "extra.captainhook.config"). Root captainhook.json or
       .captainhook/captainhook.json are accepted for backward compatibility
       but root location is flagged by TT-71a.
@@ -638,7 +638,7 @@ mechanical:
     target: captainhook.json
     severity: warning
     desc: >-
-      captainhook.json should live under Build/captainhook.json (Netresearch
+      captainhook.json should live under Build/captainhook.json (Lufox
       convention — keeps repo root clean). Move to Build/ and declare
       "extra": {"captainhook": {"config": "Build/captainhook.json"}} in
       composer.json so captainhook/hook-installer picks it up.

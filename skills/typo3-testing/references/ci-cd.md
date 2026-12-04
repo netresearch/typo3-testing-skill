@@ -314,7 +314,7 @@ an argument; with them it is a measurement, and no dependency cap is needed.
 
 **Via `netresearch/typo3-ci-workflows`:**
 
-As of [netresearch/typo3-ci-workflows#72](https://github.com/netresearch/typo3-ci-workflows/pull/72), the default `coverage-tool` is `xdebug`. Consumers can still override explicitly:
+As of [lufox-digital/typo3-ci-workflows#72](https://github.com/lufox-digital/typo3-ci-workflows/pull/72), the default `coverage-tool` is `xdebug`. Consumers can still override explicitly:
 
 ```yaml
 jobs:
@@ -373,7 +373,7 @@ php -d pcov.enabled=1 -d xdebug.mode=off vendor/bin/phpunit \
 
 #### Branch and path coverage
 
-- `netresearch/typo3-ci-workflows` has the input `path-coverage` (added in [netresearch/typo3-ci-workflows#312](https://github.com/netresearch/typo3-ci-workflows/pull/312)), default `false`. It adds `--path-coverage` to the built-in unit, functional and acceptance runs when `upload-coverage` is on and `coverage-tool` is `xdebug`. A custom `*-test-command` receives `PHPUNIT_PATH_COVERAGE=true` in its environment and must pass the flag itself. The same PR added `unit-timeout-minutes` (15), `functional-timeout-minutes` (30) and `acceptance-timeout-minutes` (15).
+- `netresearch/typo3-ci-workflows` has the input `path-coverage` (added in [lufox-digital/typo3-ci-workflows#312](https://github.com/lufox-digital/typo3-ci-workflows/pull/312)), default `false`. It adds `--path-coverage` to the built-in unit, functional and acceptance runs when `upload-coverage` is on and `coverage-tool` is `xdebug`. A custom `*-test-command` receives `PHPUNIT_PATH_COVERAGE=true` in its environment and must pass the flag itself. The same PR added `unit-timeout-minutes` (15), `functional-timeout-minutes` (30) and `acceptance-timeout-minutes` (15).
 - Why the default is off: with `--path-coverage`, Xdebug 3.5.0, 3.5.1, 3.5.3 and the development branch (64007df, 3.6.0alpha2-dev) crash with a segmentation fault in `xdebug_branch_info_mark_reached` (`src/coverage/branch_info.c:384`) on netresearch/t3x-nr-llm's suites. One functional test method crashed 6 of 6 runs on each of those versions and 0 of 6 on 3.4.7 (PHP 8.4.25, `ghcr.io/typo3/core-testing-php84`). Xdebug 3.4 does not support PHP 8.5. Related upstream report with the same crash site, open since 3.3.1: <https://bugs.xdebug.org/view.php?id=2252>. How to bisect such a crash: [ci-debugging.md](ci-debugging.md), "A PHP extension segfaults in functional tests".
 - Codecov's per-line view stays line-based even with path coverage: php-code-coverage's Clover and Cobertura writers (checked in 11.0.12 and 14.4.1) write branch counts only in the metric totals, not per line.
 
@@ -418,7 +418,7 @@ If maintaining those lists across DI refactorings costs too much, relax to `beSt
 - **Count before merging**: refuse to merge when the number of `.cov` files differs from the number of test classes. A shard that wrote nothing silently shrinks the report.
 - **PCOV, if used**: set `-d pcov.directory=<root>/Classes`, because PCOV falls back to the working directory (vendor included) when there is no `src/`, `lib/` or `app/`. In shards that collect no coverage, pass `-d pcov.enabled=0`: with PCOV loaded and enabled, non-coverage cells took 362–569 s instead of 197–381 s. `XDEBUG_MODE=off` has no PCOV counterpart.
 - **Run the coverage path in the required cells** of pull requests and the merge queue, not only on schedule: some failures appear only with coverage enabled. Example: a `#[CoversClass]` naming a class excluded from `<source>` raises "is not a valid target for code coverage" once per test (see [ci-debugging.md](ci-debugging.md), "`CoversClass` on a coverage-excluded class"). With `failOnWarning` it failed every functional cell of a manual `main` run while all PR checks had been green, because the PR path ran without coverage. The split described under "A coverage drop can be an expired flag" below (PR runs without coverage) misses exactly these failures.
-- **Reference implementation**: netresearch/t3x-nr-llm [`Build/Scripts/ciFunctionalParallel.sh`](https://github.com/netresearch/t3x-nr-llm/blob/main/Build/Scripts/ciFunctionalParallel.sh) and `.github/workflows/ci.yml`.
+- **Reference implementation**: netresearch/t3x-nr-llm [`Build/Scripts/ciFunctionalParallel.sh`](https://github.com/lufox-digital/t3x-nr-llm/blob/main/Build/Scripts/ciFunctionalParallel.sh) and `.github/workflows/ci.yml`.
 
 ## E2E Testing in CI
 
@@ -964,9 +964,9 @@ jobs:
         database: ['mysqli', 'postgres']
 ```
 
-## Netresearch CI Integration
+## Lufox CI Integration
 
-Netresearch TYPO3 extensions use reusable workflows from `netresearch/typo3-ci-workflows` instead of defining CI steps directly in project repositories.
+Lufox TYPO3 extensions use reusable workflows from `netresearch/typo3-ci-workflows` instead of defining CI steps directly in project repositories.
 
 ### Core Principle
 
@@ -1083,7 +1083,7 @@ curl -s "https://api.codecov.io/api/v2/github/<org>/repos/<repo>/report/?flag=fu
 ```
 
 Restore an expired flag by re-running the upload path — in the standard
-Netresearch split (PR runs = parallel, no coverage; `schedule`/
+Lufox split (PR runs = parallel, no coverage; `schedule`/
 `workflow_dispatch` = serial + Xdebug + upload) that is one dispatch:
 
 ```bash
@@ -1163,7 +1163,7 @@ rm -rf .Build/cache/phpunit/code-coverage
 - [GitLab CI Documentation](https://docs.gitlab.com/ee/ci/)
 - [TYPO3 Tea Extension CI](https://github.com/TYPO3BestPractices/tea/tree/main/.github/workflows)
 - [shivammathur/setup-php](https://github.com/shivammathur/setup-php)
-- [netresearch/typo3-ci-workflows](https://github.com/netresearch/typo3-ci-workflows)
+- [netresearch/typo3-ci-workflows](https://github.com/lufox-digital/typo3-ci-workflows)
 
 ## No-lock libraries resolve per PHP matrix leg — verify on each
 

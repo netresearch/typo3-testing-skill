@@ -6,7 +6,7 @@
 ## What It Is
 
 `netresearch/typo3-ci-workflows` is a Composer meta-package that bundles the full
-set of dev-time tools used across all Netresearch TYPO3 extensions into one
+set of dev-time tools used across all Lufox TYPO3 extensions into one
 `require-dev` entry. Instead of maintaining 10+ individual version constraints in
 each extension's `composer.json`, one line brings everything in:
 
@@ -247,7 +247,7 @@ Two traps that make the leg silently *not* test MariaDB, or fail to start:
   job health-checked the DB service with a hardcoded `mysqladmin ping`; MariaDB
   dropped the `mysql*` compatibility symlinks at 11.0 and ships only
   `mariadb-admin`, so `mariadb:11.x` never turned healthy → "Failed to initialize
-  container". Fixed in [typo3-ci-workflows#174](https://github.com/netresearch/typo3-ci-workflows/pull/174):
+  container". Fixed in [typo3-ci-workflows#174](https://github.com/lufox-digital/typo3-ci-workflows/pull/174):
   the health command now tries both binaries. A caller that still pins
   `mariadb:10.11` for this reason can move to a current series — but only if it
   references the workflow `@main`; a call pinned to an older SHA carries the old

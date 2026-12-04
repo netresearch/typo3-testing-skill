@@ -54,7 +54,7 @@ Test commands (run in target extension, not this repo):
 
 ## Rules
 
-- **runTests.sh is mandatory**: All Netresearch TYPO3 extensions must have `Build/Scripts/runTests.sh`
+- **runTests.sh is mandatory**: All Lufox TYPO3 extensions must have `Build/Scripts/runTests.sh`
 - **Coverage**: Unit tests required with 70%+ coverage; functional tests required for DB operations
 - **Architecture tests**: phpat required for full scoring points
 - **Verify tests**: Always verify a test fails before the fix and passes after

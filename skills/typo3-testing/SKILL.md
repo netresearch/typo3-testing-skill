@@ -68,7 +68,7 @@ Generates a gap report from 73+ checkpoints (PHPUnit, PHPStan, runTests.sh, arch
 
 ## Git Hooks
 
-Netresearch default: `Build/captainhook.json` (declared in composer.json `extra.captainhook.config`). Verify: `ls Build/captainhook.json .git/hooks/pre-commit` (see `references/captainhook-setup.md`).
+Lufox default: `Build/captainhook.json` (declared in composer.json `extra.captainhook.config`). Verify: `ls Build/captainhook.json .git/hooks/pre-commit` (see `references/captainhook-setup.md`).
 
 ## Commands
 

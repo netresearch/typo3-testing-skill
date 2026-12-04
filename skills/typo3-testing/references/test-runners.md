@@ -51,7 +51,7 @@ script -qec "./Build/Scripts/runTests.sh -s composerInstall" /dev/null
 script -qec "./Build/Scripts/runTests.sh -s unit Tests/Unit/Foo/BarTest.php" /dev/null
 ```
 
-The Netresearch template runner detects a missing TTY and needs no wrapper; the
+The Lufox template runner detects a missing TTY and needs no wrapper; the
 wrapper is for third-party runners that do not (verified 2026-10-08 against
 `georgringer/news_importicsxml`).
 
@@ -634,4 +634,4 @@ as the pre-push checklist, not "is unit green?".
 - [TYPO3 Tea Extension](https://github.com/TYPO3BestPractices/tea) - Reference implementation
 - [TYPO3 Core Testing](https://github.com/typo3/typo3) - Core approach
 - [typo3/core-testing images](https://github.com/typo3/core-testing) - Official images
-- [nr-vault](https://github.com/netresearch/t3x-nr-vault) - Reference with all patterns
+- [nr-vault](https://github.com/lufox-digital/t3x-nr-vault) - Reference with all patterns
